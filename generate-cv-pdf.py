@@ -1,9 +1,10 @@
-"""Export the rendered website CV with a dedicated, print-friendly layout."""
+"""Build the downloadable academic CV from the rendered website pages."""
 
 import re
 import shutil
 import subprocess
 import tempfile
+from html import escape, unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -24,32 +25,174 @@ def rendered_main(filename):
     return match.group(1)
 
 
-def publication_sections():
-    """Keep the year sections and entries, excluding the web filters and summary."""
-    rendered = rendered_main("publications.html")
-    entry_pattern = r'<div\b[^>]*\bclass="pub"[^>]*>'
-    sections = re.findall(
-        r'<section\b[^>]*\bclass="level2"[^>]*>.*?</section>',
-        rendered,
+def level_two_sections(content):
+    """Return Quarto's top-level sections in their existing order."""
+    starts = list(re.finditer(
+        r'<section\b(?=[^>]*\bid="([^"]+)")(?=[^>]*\bclass="level2")[^>]*>',
+        content,
+    ))
+    return [
+        (match.group(1), content[match.start():starts[i + 1].start() if i + 1 < len(starts) else len(content)])
+        for i, match in enumerate(starts)
+    ]
+
+
+def inner_by_class(content, tag, class_name):
+    match = re.search(
+        rf'<{tag}\b[^>]*\bclass="{re.escape(class_name)}"[^>]*>(.*?)</{tag}>',
+        content,
         re.DOTALL,
     )
-    sections = [section for section in sections if re.search(entry_pattern, section)]
-    content = "\n".join(sections)
-    included = len(re.findall(entry_pattern, content))
-    total = len(re.findall(entry_pattern, rendered))
-    if included == 0 or included != total:
-        raise RuntimeError(f"Could not export all publication entries ({included}/{total})")
-
-    # Year headings are subheadings of the Publications section in the PDF.
-    content = re.sub(r'(</?)h2(?=[\s>])', r'\1h3', content)
-    return content, included
+    if match is None:
+        raise RuntimeError(f"Could not find {tag}.{class_name}")
+    return match.group(1)
 
 
-def main():
-    # Export both pages from their rendered HTML to avoid maintaining duplicate content.
-    cv_content = rendered_main("cv.html")
-    publications, publication_count = publication_sections()
+def plain_text(markup):
+    return " ".join(unescape(re.sub(r"<[^>]+>", "", markup)).split())
 
+
+def terminal_period(markup):
+    return "" if plain_text(markup).endswith((".", "?", "!")) else "."
+
+
+def publication_sections(rendered):
+    """Convert the site's entries to author-first academic citations by year."""
+    entry_pattern = r'<div\b[^>]*\bclass="pub"[^>]*>(.*?)</div>'
+    groups = []
+    count = 0
+    for _, section in level_two_sections(rendered):
+        entries = re.findall(entry_pattern, section, re.DOTALL)
+        if not entries:
+            continue
+        heading = re.search(r'<h2\b[^>]*>(.*?)</h2>', section, re.DOTALL)
+        if heading is None:
+            raise RuntimeError("Publication section is missing a year heading")
+        year = plain_text(heading.group(1))
+        citations = []
+        for entry in entries:
+            authors = inner_by_class(entry, "span", "pub-authors")
+            journal = inner_by_class(entry, "span", "pub-journal")
+            title = re.search(r'<a\b[^>]*\bclass="pub-title"[^>]*>.*?</a>', entry, re.DOTALL)
+            if title is None:
+                raise RuntimeError("Publication entry is missing its article link")
+            link = re.sub(r'<i\b[^>]*>.*?</i>', "", title.group(), flags=re.DOTALL)
+            # Move the publication year to the conventional position after the authors.
+            details = re.fullmatch(r'(.*</em>),\s*(\d{4})(?!\d)(.*)', journal, re.DOTALL)
+            if details:
+                journal, publication_year, note = details.groups()
+                journal += note
+            else:
+                publication_year = year
+            citations.append(
+                f'<p class="citation">{authors} ({escape(publication_year)}). '
+                f'{link}{terminal_period(link)} {journal}{terminal_period(journal)}</p>'
+            )
+            count += 1
+        groups.append(f"<section><h3>{escape(year)}</h3>{''.join(citations)}</section>")
+    total = len(re.findall(entry_pattern, rendered, re.DOTALL))
+    if count == 0 or count != total:
+        raise RuntimeError(f"Could not export all publication entries ({count}/{total})")
+    return "\n".join(groups), count
+
+
+def selected_policy_impact(home):
+    """Use the policy highlights already selected for the website's homepage."""
+    items = []
+    for item in re.findall(r'<div class="media-item">(.*?)</div>', home, re.DOTALL):
+        if 'class="policy-cites"' not in item:
+            continue
+        institution = inner_by_class(item, "span", "rg-year")
+        report = inner_by_class(item, "span", "media-title")
+        study = inner_by_class(item, "span", "policy-cites")
+        citation = re.search(r'\(([^()]*)\)\s*$', study)
+        cited = f' <span class="cited-study">Cites {citation.group(1)}.</span>' if citation else ""
+        items.append(f'<p class="policy-entry"><strong>{institution}</strong>. {report}{terminal_period(report)}{cited}</p>')
+    if not items:
+        return ""
+    return (
+        "<section><h2>Selected policy citations</h2>"
+        + "\n".join(items)
+        + '<p class="reference-link"><a href="https://cmammides.github.io/media-policy.html#policy-impact">Full list of policy citations and media coverage</a></p></section>'
+    )
+
+
+def academic_sections(cv, grants, policy):
+    """Place funding and policy impact alongside appointments and education."""
+    cv_sections = level_two_sections(cv)
+    if not any(section_id == "education" for section_id, _ in cv_sections):
+        raise RuntimeError("CV is missing its education section")
+    grant_sections = dict(level_two_sections(grants))
+    funding = grant_sections["research-grants"]
+    awards = grant_sections["awards-and-memberships"]
+    parts = []
+    for section_id, section in cv_sections:
+        if section_id == "positions":
+            section = section.replace(">Positions</h2>", ">Appointments</h2>", 1)
+        if section_id == "academic-service" and "Marie Skłodowska-Curie Actions Alumni" in awards:
+            section = re.sub(
+                r'<div class="cv-flat">\s*<p>Marie Skłodowska-Curie Actions Alumni</p>\s*</div>\s*',
+                "",
+                section,
+            )
+        parts.append(section)
+        if section_id == "education":
+            parts.extend([funding, awards, policy])
+    return "\n".join(parts)
+
+
+def research_profile(research, publications, grants, count):
+    """Create a compact opening using the current website's research and metrics."""
+    research_areas = []
+    for _, section in level_two_sections(research):
+        heading = re.search(r'<h2\b[^>]*>(.*?)</h2>', section, re.DOTALL)
+        if heading:
+            research_areas.append(plain_text(heading.group(1)))
+
+    paragraphs = re.findall(r'<p\b[^>]*>(.*?)</p>', publications, re.DOTALL)
+    summary = next((plain_text(p) for p in paragraphs if "citations" in p and "h-index" in p), "")
+    metrics = [f"{count} publications"]
+    citations = re.search(r'\b(over |more than )?([\d,]+)\s+citations', summary)
+    if citations:
+        metrics.append(f"{citations.group(2)}{'+' if citations.group(1) else ''} citations")
+    h_index = re.search(r'\bh-index of (\d+)', summary)
+    if h_index:
+        metrics.append(f"h-index {h_index.group(1)}")
+    funding = re.search(r'<p>Total funding\s*≈\s*(.*?)\.</p>', grants)
+    if funding:
+        metrics.append(f"approx. {plain_text(funding.group(1))} research funding")
+
+    journals = re.search(r'\bin journals such as (.*?)\.?$', summary)
+    journal_line = (
+        f'<p><strong>Selected journals</strong> {escape(journals.group(1).rstrip("."))}</p>'
+        if journals else ""
+    )
+    focus_line = (
+        f'<p><strong>Research areas</strong> {escape(" · ".join(research_areas))}</p>'
+        if research_areas else ""
+    )
+    return (
+        '<div class="research-profile">'
+        + focus_line
+        + f'<p class="research-metrics">{escape(" · ".join(metrics))}</p>'
+        + journal_line
+        + "</div>"
+    )
+
+
+def build_printable():
+    home = rendered_main("index.html")
+    cv = rendered_main("cv.html")
+    research = rendered_main("research.html")
+    grants = rendered_main("grants.html")
+    publications = rendered_main("publications.html")
+    citations, publication_count = publication_sections(publications)
+    role = inner_by_class(home, "p", "role")
+    profile = research_profile(research, publications, grants, publication_count)
+    record = academic_sections(cv, grants, selected_policy_impact(home))
+    scholar = re.search(r'<a href="(https://scholar\.google\.com/citations[^"]*)"', home)
+    if scholar is None:
+        raise RuntimeError("Could not find the Google Scholar profile")
     print_css = (ROOT / "cv-print.css").read_text(encoding="utf-8")
     printable = f"""<!doctype html>
 <html lang="en">
@@ -63,20 +206,26 @@ def main():
 </head>
 <body>
   <header class="pdf-heading">
-    <h1>Christos Mammides</h1>
-    <p class="pdf-subtitle">Curriculum vitae</p>
-    <p class="pdf-website"><a href="https://cmammides.github.io/">cmammides.github.io</a></p>
+    <h1>Christos Mammides, PhD</h1>
+    <p class="pdf-role">{role}</p>
+    <p class="pdf-links"><a href="https://cmammides.github.io/">cmammides.github.io</a> · <a href="{scholar.group(1)}">Google Scholar</a></p>
   </header>
   <main>
-    {cv_content}
+    {profile}
+    {record}
     <section class="pdf-publications" aria-labelledby="pdf-publications-heading">
       <h2 id="pdf-publications-heading">Publications</h2>
-      {publications}
+      {citations}
     </section>
   </main>
 </body>
 </html>
 """
+    return printable, publication_count
+
+
+def main():
+    printable, publication_count = build_printable()
 
     chrome = shutil.which("google-chrome") or shutil.which("chromium")
     if chrome is None:
