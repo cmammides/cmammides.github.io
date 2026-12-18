@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 ::: {.pub topics=""}
 [Human hunters are no substitute for vanishing apex predators<i class="bi bi-box-arrow-up-right"></i>](https://doi.org/10.1111/1365-2656.70306){.pub-title}
-[*Journal of Animal Ecology*, 2026]{.pub-journal}
+[*Journal of Animal Ecology, 95 (9), 1807-1819*, 2026]{.pub-journal}
 [Geng, Y., **Mammides, C.**, He, R. C., Wang, L., Luo, K., Zhang, Z. Y., … & Quan, R. C.]{.pub-authors}
 :::
 
@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 ::: {.pub topics="lu"}
 [Occupancy and coexistence patterns of sympatric felid species in human-disturbed tropical habitats of Xishuangbanna, southwestern China<i class="bi bi-box-arrow-up-right"></i>](https://doi.org/10.24272/j.issn.2097-3772.2025.002){.pub-title}
-[*Zoological Research: Diversity and Conservation*, 2025]{.pub-journal}
+[*Zoological Research: Diversity and Conservation, 2 (1), 55-64*, 2025]{.pub-journal}
 [Liu, Y., He, R. C., Wang, L., **Mammides, C.**, & Quan, R.]{.pub-authors}
 :::
 
@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 ::: {.pub topics="pa"}
 [Conservation opportunities through improved management of recently established protected areas in Southeast Asia<i class="bi bi-box-arrow-up-right"></i>](https://doi.org/10.1016/j.cub.2024.07.031){.pub-title}
-[*Current Biology*, 2024]{.pub-journal}
+[*Current Biology, 34 (16), 3830-3835.e3*, 2024]{.pub-journal}
 [Sreekar, R., Koh, L. P., Lamba, A., **Mammides, C.**, Teo, H. C., Dwiputra, A., & Zeng, Y.]{.pub-authors}
 :::
 
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 ::: {.pub topics=""}
 [High association strengths are linked to phenotypic similarity, including plumage color and patterns, of participants in mixed-species bird flocks of southwestern China<i class="bi bi-box-arrow-up-right"></i>](https://doi.org/10.1093/cz/zoac096){.pub-title}
-[*Current Zoology*, 2024]{.pub-journal}
+[*Current Zoology, 70 (1), 34-44*, 2024]{.pub-journal}
 [Zhou, L., **Mammides, C.**, Chen, Y., Zhou, W., Dai, W., Braun, E. L., … & Goodale, E.]{.pub-authors}
 :::
 
@@ -270,7 +270,7 @@ document.addEventListener('DOMContentLoaded',function(){
 :::
 
 ::: {.pub topics="pam"}
-[On the use of the acoustic evenness index to monitor biodiversity: A comment on “Rapid assessment of avian species richness and abundance using acoustic indices” by Bradfer-Lawrence et al. (2020)<i class="bi bi-box-arrow-up-right"></i>](https://doi.org/10.1016/j.ecolind.2021.107626){.pub-title}
+[On the use of the acoustic evenness index to monitor biodiversity: A comment on “Rapid assessment of avian species richness and abundance using acoustic indices” by Bradfer-Lawrence et al. (2020) \[Ecological Indicators, 115, 106400\]<i class="bi bi-box-arrow-up-right"></i>](https://doi.org/10.1016/j.ecolind.2021.107626){.pub-title}
 [*Ecological Indicators, 126, 107626*, 2021]{.pub-journal}
 [**Mammides, C.**, Goodale, E., Dayananda, S. K., Luo, K., & Chen, J.]{.pub-authors}
 :::
@@ -473,7 +473,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 ::: {.pub topics="lu"}
 [Effects of forest fragmentation on nocturnal Asian birds: A case study from Xishuangbanna, China<i class="bi bi-box-arrow-up-right"></i>](https://doi.org/10.13918/j.issn.2095-8137.2016.3.151){.pub-title}
-[*Zoological Research, 37(3), 151*, 2016]{.pub-journal}
+[*Zoological Research, 37 (3), 151-158*, 2016]{.pub-journal}
 [Dayananda, S. K., Goodale, E., Lee, M. B., Liu, J. J., **Mammides, C.**, Pasion, B. O., … & Yasuda, M.]{.pub-authors}
 :::
 
