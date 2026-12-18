@@ -1,0 +1,11 @@
+# Selected papers for the downloadable CV, in display order.
+# Edit this list to change the selection. Use one DOI per line.
+# Citations and links are generated from publications.qmd.
+10.1111/cobi.70287
+10.1038/s44185-025-00082-w
+10.1016/j.ecolind.2025.113105
+10.1016/j.cub.2024.07.031
+10.1016/j.biocon.2024.110556
+10.1016/j.gloenvcha.2020.102084
+10.1007/s13280-020-01330-y
+10.1007/s13280-019-01213-x

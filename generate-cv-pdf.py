@@ -60,6 +60,7 @@ def publication_sections(rendered):
     """Convert the site's entries to author-first academic citations by year."""
     entry_pattern = r'<div\b[^>]*\bclass="pub"[^>]*>(.*?)</div>'
     groups = []
+    citation_by_doi = {}
     count = 0
     for _, section in level_two_sections(rendered):
         entries = re.findall(entry_pattern, section, re.DOTALL)
@@ -84,16 +85,43 @@ def publication_sections(rendered):
                 journal += note
             else:
                 publication_year = year
-            citations.append(
+            citation = (
                 f'<p class="citation">{authors} ({escape(publication_year)}). '
                 f'{link}{terminal_period(link)} {journal}{terminal_period(journal)}</p>'
             )
+            citations.append(citation)
+            doi = re.search(r'\bhref="https://doi\.org/([^"]+)"', link)
+            if doi:
+                citation_by_doi[unescape(doi.group(1)).lower()] = citation
             count += 1
         groups.append(f"<section><h3>{escape(year)}</h3>{''.join(citations)}</section>")
     total = len(re.findall(entry_pattern, rendered, re.DOTALL))
     if count == 0 or count != total:
         raise RuntimeError(f"Could not export all publication entries ({count}/{total})")
-    return "\n".join(groups), count
+    return "\n".join(groups), count, citation_by_doi
+
+
+def selected_publications(citations):
+    """Use the editable DOI list to display the selected papers in that order."""
+    selection = (ROOT / "cv-selected-publications.txt").read_text(encoding="utf-8")
+    dois = [
+        line.strip().removeprefix("https://doi.org/").lower()
+        for line in selection.splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    ]
+    items = []
+    for doi in dict.fromkeys(dois):
+        if doi in citations:
+            items.append(citations[doi])
+        else:
+            print(f"Selected publication no longer listed: {doi}")
+    if not items:
+        return ""
+    return (
+        '<section class="pdf-publications"><h2>Selected publications</h2>'
+        + "\n".join(items)
+        + "</section>"
+    )
 
 
 def selected_policy_impact(home):
@@ -111,34 +139,64 @@ def selected_policy_impact(home):
     if not items:
         return ""
     return (
-        "<section><h2>Selected policy citations</h2>"
+        "<section><h2>Research and policy impact</h2>"
         + "\n".join(items)
         + '<p class="reference-link"><a href="https://cmammides.github.io/media-policy.html#policy-impact">Full list of policy citations and media coverage</a></p></section>'
     )
 
 
-def academic_sections(cv, grants, policy):
-    """Place funding and policy impact alongside appointments and education."""
-    cv_sections = level_two_sections(cv)
-    if not any(section_id == "education" for section_id, _ in cv_sections):
-        raise RuntimeError("CV is missing its education section")
+def academic_sections(cv, grants, policy, selected):
+    """Arrange the academic record in order of relevance to research faculty."""
+    sections = dict(level_two_sections(cv))
     grant_sections = dict(level_two_sections(grants))
-    funding = grant_sections["research-grants"]
-    awards = grant_sections["awards-and-memberships"]
-    parts = []
-    for section_id, section in cv_sections:
-        if section_id == "positions":
-            section = section.replace(">Positions</h2>", ">Appointments</h2>", 1)
-        if section_id == "academic-service" and "Marie Skłodowska-Curie Actions Alumni" in awards:
-            section = re.sub(
-                r'<div class="cv-flat">\s*<p>Marie Skłodowska-Curie Actions Alumni</p>\s*</div>\s*',
-                "",
-                section,
-            )
-        parts.append(section)
-        if section_id == "education":
-            parts.extend([funding, awards, policy])
-    return "\n".join(parts)
+    positions = sections.pop("positions").replace(">Positions</h2>", ">Academic and professional appointments</h2>", 1)
+    education = sections.pop("education")
+    funding = grant_sections["research-grants"].replace(">Research grants</h2>", ">Research grants and funding</h2>", 1)
+    awards = grant_sections["awards-and-memberships"].replace(">Awards and memberships</h2>", ">Honours and awards</h2>", 1)
+    service = sections.pop("academic-service").replace(">Academic service</h2>", ">Academic and editorial service</h2>", 1)
+    talks = sections.pop("selected-invited-talks")
+    teaching = sections.pop("teaching").replace(">Teaching</h2>", ">Teaching experience</h2>", 1)
+    skills = sections.pop("skills").replace(">Skills</h2>", ">Research methods and technical skills</h2>", 1)
+
+    # Memberships are distinct from editorial service and academic honours.
+    match = re.search(r'<section id="memberships" class="level3">.*?</section>', service, re.DOTALL)
+    if match is None:
+        raise RuntimeError("CV is missing its professional memberships section")
+    memberships = match.group().replace('class="level3"', 'class="level2"', 1)
+    memberships = re.sub(r'(</?)h3(?=[\s>])', r'\1h2', memberships)
+    memberships = memberships.replace(">Memberships</h2>", ">Professional memberships</h2>", 1)
+    service = service.replace(match.group(), "", 1)
+
+    # Keep the date from the grants page for the MSCA alumni membership.
+    alumni = "Marie Skłodowska-Curie Actions Alumni"
+    award_rows = re.findall(r'<div class="cv-item">.*?</div>', awards, re.DOTALL)
+    alumni_row = next((row for row in award_rows if alumni in row), None)
+    if alumni_row:
+        awards = awards.replace(alumni_row, "", 1)
+        date = plain_text(inner_by_class(alumni_row, "span", "when"))
+        if date.endswith("–"):
+            date += " present"
+        member = f"<p>{alumni} ({escape(date)})</p>"
+        if f"<p>{alumni}</p>" in memberships:
+            memberships = memberships.replace(f"<p>{alumni}</p>", member, 1)
+        else:
+            memberships = memberships.replace("</section>", f'<div class="cv-flat">{member}</div></section>', 1)
+
+    # Include any future CV sections in addition to the established sequence.
+    return "\n".join([
+        positions,
+        education,
+        selected,
+        funding,
+        awards,
+        policy,
+        service,
+        talks,
+        teaching,
+        memberships,
+        skills,
+        *sections.values(),
+    ])
 
 
 def research_profile(research, publications, grants, count):
@@ -186,10 +244,11 @@ def build_printable():
     research = rendered_main("research.html")
     grants = rendered_main("grants.html")
     publications = rendered_main("publications.html")
-    citations, publication_count = publication_sections(publications)
+    citations, publication_count, citation_by_doi = publication_sections(publications)
     role = inner_by_class(home, "p", "role")
     profile = research_profile(research, publications, grants, publication_count)
-    record = academic_sections(cv, grants, selected_policy_impact(home))
+    selected = selected_publications(citation_by_doi)
+    record = academic_sections(cv, grants, selected_policy_impact(home), selected)
     scholar = re.search(r'<a href="(https://scholar\.google\.com/citations[^"]*)"', home)
     if scholar is None:
         raise RuntimeError("Could not find the Google Scholar profile")
@@ -214,7 +273,7 @@ def build_printable():
     {profile}
     {record}
     <section class="pdf-publications" aria-labelledby="pdf-publications-heading">
-      <h2 id="pdf-publications-heading">Publications</h2>
+      <h2 id="pdf-publications-heading">Complete publication list</h2>
       {citations}
     </section>
   </main>
