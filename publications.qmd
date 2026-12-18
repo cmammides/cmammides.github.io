@@ -1,6 +1,5 @@
 ---
 title: "Publications"
-description: "Peer-reviewed publications by Christos Mammides on protected areas, human pressures on biodiversity, acoustic monitoring, and conservation policy."
 ---
 
 <!-- Summary line: update the numbers occasionally from Google Scholar. -->
