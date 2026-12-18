@@ -63,6 +63,9 @@ subtitle: "Media coverage and policy citations of our research"
 **Secretariat of the Convention on Biological Diversity**, [*The Forest Factor: The Role of Protection, Restoration and Sustainable Management of Forests for the Implementation of the Kunming–Montreal Global Biodiversity Framework*<i class="bi bi-box-arrow-up-right"></i>](https://www.cbd.int/forest/doc/forest-factor-en.pdf){.mp-link}<br><span class="cv-cites">Cites: The role of protected areas in mitigating human impact in the world’s last wilderness areas (Anderson & Mammides 2020b)</span>
 :::
 ::: {.cv-flat .mp-item}
+**BirdLife Europe and Central Asia**, [*Time to Restore: Progress and Pitfalls in Implementing the EU Biodiversity Strategy*<i class="bi bi-box-arrow-up-right"></i>](https://www.birdlife.org/wp-content/uploads/2024/11/EU-Biodiversity-Strategy-Progress-Report-1.pdf){.mp-link}<br><span class="cv-cites">Cites: Changes in land-cover within high nature value farmlands inside and outside Natura 2000 sites in Europe (Anderson & Mammides 2020a)</span>
+:::
+::: {.cv-flat .mp-item}
 **Government of Québec**, [*Category VI Protected Area Case Study*<i class="bi bi-box-arrow-up-right"></i>](https://www.environnement.gouv.qc.ca/biodiversite/utilisation-durable/etude-cas-aires-protegees-categorie-vi-analyse-recommandations.pdf){.mp-link}<br><span class="cv-cites">Cites: Strictly protected areas are not necessarily more effective than areas in which multiple human uses are permitted (Elleason et al. 2021)</span>
 :::
 ::: {.cv-flat .mp-item}
