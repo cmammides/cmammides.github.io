@@ -296,7 +296,7 @@ document.addEventListener('DOMContentLoaded',function(){
 ::: {.pub topics="soc"}
 [Transparency about human diversity in transnational environmental NGOs<i class="bi bi-box-arrow-up-right"></i>](https://doi.org/10.1016/j.biocon.2021.109027){.pub-title}
 [*Biological Conservation, 256, 109027*, 2021]{.pub-journal}
-[Meaux, E., Castillo-Díaz, D., Pradhan, N., Dayananda, S. K., Balboa, C. M., Goodale, E., … & Goodale, U. M.]{.pub-authors}
+[Meaux, E., Castillo-Díaz, D., Pradhan, N., Dayananda, S. K., Balboa, C. M., Goodale, E., **Mammides, C.**, … & Goodale, U. M.]{.pub-authors}
 :::
 
 ::: {.pub topics=""}
@@ -346,7 +346,7 @@ document.addEventListener('DOMContentLoaded',function(){
 ::: {.pub topics="soc"}
 [China and India: Toward a sustainable world<i class="bi bi-box-arrow-up-right"></i>](https://doi.org/10.1126/science.abd4723){.pub-title}
 [*Science, 369 (6503), 515*, 2020 (Letter)]{.pub-journal}
-[Bawa, K. S., Goodale, E., Mtemi, W., Chen, Y. F., Barthakur, R., Goodale, U. M., … & Cao, K. F.]{.pub-authors}
+[Bawa, K. S., Goodale, E., Mtemi, W., Chen, Y. F., Barthakur, R., Goodale, U. M., … **Mammides, C.**, … & Cao, K. F.]{.pub-authors}
 :::
 
 ::: {.pub topics="lu pa"}
@@ -390,7 +390,7 @@ document.addEventListener('DOMContentLoaded',function(){
 ::: {.pub topics="lu"}
 [The response of mixed-species bird flocks to anthropogenic disturbance and elevational variation in southwest China<i class="bi bi-box-arrow-up-right"></i>](https://doi.org/10.1093/condor/duz028){.pub-title}
 [*The Condor, 121 (3), duz028*, 2019]{.pub-journal}
-[Zhou, L., Peabotuwage, I., Gu, H., Jiang, D., Hu, G., Jiang, A., … & Goodale, E.]{.pub-authors}
+[Zhou, L., Peabotuwage, I., Gu, H., Jiang, D., Hu, G., Jiang, A., **Mammides, C.**, … & Goodale, E.]{.pub-authors}
 :::
 
 ::: {.pub topics="soc"}
@@ -448,7 +448,7 @@ document.addEventListener('DOMContentLoaded',function(){
 ::: {.pub topics=""}
 [Mercury flow through an Asian rice-based food web<i class="bi bi-box-arrow-up-right"></i>](https://doi.org/10.1016/j.envpol.2017.05.067){.pub-title}
 [*Environmental Pollution, 229, 219-228*, 2017]{.pub-journal}
-[Abeysinghe, K. S., Qiu, G., Goodale, E., Anderson, C. W., Bishop, K., Evers, D. C., … & Feng, X.]{.pub-authors}
+[Abeysinghe, K. S., Qiu, G., Goodale, E., Anderson, C. W., Bishop, K., Evers, D. C., … **Mammides, C.**, … & Feng, X.]{.pub-authors}
 :::
 
 ::: {.pub topics="lu"}
@@ -460,7 +460,7 @@ document.addEventListener('DOMContentLoaded',function(){
 ::: {.pub topics=""}
 [Total mercury and methylmercury concentrations over a gradient of contamination in earthworms living in rice paddy soil<i class="bi bi-box-arrow-up-right"></i>](https://doi.org/10.1002/etc.3643){.pub-title}
 [*Environmental Toxicology and Chemistry, 36 (5), 1202-1210*, 2017]{.pub-journal}
-[Abeysinghe, K. S., Yang, X. D., Goodale, E., Anderson, C. W., Bishop, K., Cao, A., … & Qiu, G.]{.pub-authors}
+[Abeysinghe, K. S., Yang, X. D., Goodale, E., Anderson, C. W., Bishop, K., Cao, A., … **Mammides, C.**, … & Qiu, G.]{.pub-authors}
 :::
 
 ## 2016
