@@ -1,5 +1,6 @@
 ---
 title: "Research"
+description: "Research by Christos Mammides on protected areas, landscape ecology, soundscape ecology, computational methods, and conservation policy."
 ---
 My research examines human impacts on biodiversity, the effectiveness of conservation measures, and approaches to monitoring biodiversity. I combine large-scale spatial data, quasi-experimental and statistical methods, and acoustic and computational tools. 
 

@@ -1,5 +1,6 @@
 ---
 title: "Media coverage and policy impact"
+description: "Media coverage and policy citations of research by Christos Mammides and collaborators, including international conservation reports."
 ---
 
 Our work has been featured in international media outlets such as Mongabay, The Times of India, and Carbon Brief. It has also been cited in policy documents and reports by the European Commission, FAO, UNEP, and the Secretariat of the Convention on Biological Diversity.

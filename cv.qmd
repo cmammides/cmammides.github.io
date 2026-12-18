@@ -1,5 +1,6 @@
 ---
 title: "Curriculum vitae"
+description: "Academic curriculum vitae of Christos Mammides, including appointments, education, service, invited talks, teaching, and a downloadable CV with publications."
 ---
 My career spans research, teaching, and academic service across the US, Europe, and China, with contributions to biodiversity conservation, international research collaborations, and environmental policy.
 
