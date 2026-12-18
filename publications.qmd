@@ -5,7 +5,7 @@ description: "Peer-reviewed publications by Christos Mammides on protected areas
 
 <!-- Summary line: update the numbers occasionally from Google Scholar. -->
 ```{=html}
-<p class="pub-lead">Author of more than 70 peer-reviewed publications, with approximately 2,200 citations and an h-index of 26, in journals such as Global Environmental Change, Current Biology, Conservation Biology, and Proceedings of the Royal Society B.</p>
+<p class="pub-lead">Published more than 70 peer-reviewed publications, with over 2,250 citations and an h-index of 27, in journals such as Global Environmental Change, Current Biology, Conservation Biology, and Proceedings of the Royal Society B.</p>
 <div class="profiles pub-profiles"><a href="https://scholar.google.com/citations?user=kuDv6QoAAAAJ&hl=en"><i class="bi bi-mortarboard-fill"></i>Google Scholar</a></div>
 ```
 
