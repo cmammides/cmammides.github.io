@@ -96,9 +96,6 @@ a { color: #293d4a; text-decoration: underline; overflow-wrap: anywhere; }
 .reference-link { font-size: 10pt; }
 
 /* Publications retain the source links and authors, formatted as full citations. */
-.pdf-publications { break-before: page; }
-.pdf-publications > h2 { margin-top: 0; }
-
 .pdf-publications h3 {
   font: 600 10.5pt/1.2 Arial, sans-serif;
   color: #293d4a;
