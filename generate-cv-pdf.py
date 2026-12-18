@@ -4,6 +4,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+from datetime import datetime, timezone
 from html import escape, unescape
 from pathlib import Path
 
@@ -236,6 +237,8 @@ def build_printable():
     if scholar is None:
         raise RuntimeError("Could not find the Google Scholar profile")
     print_css = (ROOT / "cv-print.css").read_text(encoding="utf-8")
+    updated = datetime.now(timezone.utc).date()
+    updated_label = f"{updated.day} {updated:%B %Y}"
     printable = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -244,13 +247,23 @@ def build_printable():
   <base href="https://cmammides.github.io/">
   <style>
 {print_css}
+@page :first {{
+  @bottom-left {{
+    content: "Christos Mammides  |  Curriculum vitae  |  Last updated: {updated_label}";
+    font: 8pt Arial, sans-serif;
+    color: #666;
+  }}
+}}
   </style>
 </head>
 <body>
   <header class="pdf-heading">
     <h1>Christos Mammides, PhD</h1>
     <p class="pdf-role">{role}</p>
-    <p class="pdf-links"><a href="https://cmammides.github.io/">cmammides.github.io</a> · <a href="{scholar.group(1)}">Google Scholar</a></p>
+    <p class="pdf-links">
+      <a href="https://cmammides.github.io/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>cmammides.github.io</span></a>
+      <a href="{scholar.group(1)}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v5c4 3 8 3 12 0v-5M22 9v7"/></svg><span>Google Scholar</span></a>
+    </p>
   </header>
   <main>
     {profile}
