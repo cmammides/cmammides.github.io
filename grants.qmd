@@ -1,7 +1,7 @@
 ---
 title: "Grants and awards"
-description: "Research grants and awards received by Christos Mammides."
 ---
+My research has received approximately €860,000 in funding, including grants from the National Natural Science Foundation of China (NSFC) and the European Union’s Horizon Europe programme.
 
 <!-- To add a grant: copy one block (from ::: {.cv-item} to the closing :::) and edit it. -->
 
