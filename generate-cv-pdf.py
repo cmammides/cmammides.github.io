@@ -199,54 +199,58 @@ def academic_sections(cv, grants, policy, selected):
     ])
 
 
-def research_profile(research, publications, grants, count):
-    """Create a compact opening using the current website's research and metrics."""
-    research_areas = []
-    for _, section in level_two_sections(research):
-        heading = re.search(r'<h2\b[^>]*>(.*?)</h2>', section, re.DOTALL)
-        if heading:
-            research_areas.append(plain_text(heading.group(1)))
-
+def research_profile(cv, publications, grants, count):
+    """Write the approved CV profile using the current publication and funding figures."""
     paragraphs = re.findall(r'<p\b[^>]*>(.*?)</p>', publications, re.DOTALL)
     summary = next((plain_text(p) for p in paragraphs if "citations" in p and "h-index" in p), "")
-    metrics = [f"{count} publications"]
+    metrics = []
     citations = re.search(r'\b(over |more than )?([\d,]+)\s+citations', summary)
     if citations:
-        metrics.append(f"{citations.group(2)}{'+' if citations.group(1) else ''} citations")
+        metrics.append(f"{citations.group(1) or ''}{citations.group(2)} citations")
     h_index = re.search(r'\bh-index of (\d+)', summary)
     if h_index:
-        metrics.append(f"h-index {h_index.group(1)}")
-    funding = re.search(r'<p>Total funding\s*≈\s*(.*?)\.</p>', grants)
-    if funding:
-        metrics.append(f"approx. {plain_text(funding.group(1))} research funding")
+        metrics.append(f"an h-index of {h_index.group(1)}")
+    publication_sentence = f"He has published {count} papers"
+    if metrics:
+        publication_sentence += ", with " + " and ".join(metrics)
 
-    journals = re.search(r'\bin journals such as (.*?)\.?$', summary)
-    journal_line = (
-        f'<p><strong>Selected journals</strong> {escape(journals.group(1).rstrip("."))}</p>'
-        if journals else ""
+    total = re.search(r'<p>Total funding\s*≈\s*(.*?)\.</p>', grants)
+    funded_amount = f"approximately {plain_text(total.group(1))} in " if total else ""
+    funding_sentence = (
+        f"His research has received {funded_amount}funding, including grants from the National "
+        "Natural Science Foundation of China and the EU’s Horizon Europe programme."
     )
-    focus_line = (
-        f'<p><strong>Research areas</strong> {escape(" · ".join(research_areas))}</p>'
-        if research_areas else ""
+
+    editorial_section = re.search(r'<section\b[^>]*\bid="associate-editor"[^>]*>.*?</section>', cv, re.DOTALL)
+    dates = re.findall(r'<span class="when">(.*?)</span>', editorial_section.group(), re.DOTALL) if editorial_section else []
+    current = sum("present" in plain_text(date).lower() for date in dates)
+    words = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+    editorships = ""
+    if current:
+        number = words[current] if current < len(words) else str(current)
+        journal = "journal" if current == 1 else "journals"
+        editorships = f"Associate Editor for {number} international conservation {journal} and as "
+
+    paragraph = (
+        "Christos Mammides is a conservation scientist whose research examines human impacts on "
+        "biodiversity and the effectiveness of conservation measures, integrating spatial ecology, "
+        "causal inference, and acoustic monitoring. "
+        + publication_sentence + ". "
+        + funding_sentence + " "
+        + f"He serves as {editorships}an expert evaluator and rapporteur for Horizon Europe grant "
+        "proposals, including MSCA Postdoctoral Fellowships, Twinning, and Cluster 6."
     )
-    return (
-        '<div class="research-profile">'
-        + focus_line
-        + f'<p class="research-metrics">{escape(" · ".join(metrics))}</p>'
-        + journal_line
-        + "</div>"
-    )
+    return f'<div class="research-profile"><p>{escape(paragraph)}</p></div>'
 
 
 def build_printable():
     home = rendered_main("index.html")
     cv = rendered_main("cv.html")
-    research = rendered_main("research.html")
     grants = rendered_main("grants.html")
     publications = rendered_main("publications.html")
     citations, publication_count, citation_by_doi = publication_sections(publications)
     role = inner_by_class(home, "p", "role")
-    profile = research_profile(research, publications, grants, publication_count)
+    profile = research_profile(cv, publications, grants, publication_count)
     selected = selected_publications(citation_by_doi)
     record = academic_sections(cv, grants, selected_policy_impact(home), selected)
     scholar = re.search(r'<a href="(https://scholar\.google\.com/citations[^"]*)"', home)

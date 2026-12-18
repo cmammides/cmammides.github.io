@@ -47,12 +47,9 @@ body {
 .research-profile {
   margin-bottom: 11pt;
   break-inside: avoid;
-  font-size: 10.5pt;
 }
 
-.research-profile p { margin: 0 0 4pt; }
-.research-profile strong { margin-right: 6pt; }
-.research-metrics { font-weight: bold; color: #293d4a; }
+.research-profile p { margin: 0; }
 
 h2 {
   font: 600 10.5pt/1.25 Arial, sans-serif;
