@@ -1,7 +1,5 @@
 ---
 title: "Research"
-subtitle: "Human impacts on biodiversity and the effectiveness of conservation measures"
-description: "Research by Christos Mammides on protected areas and landscape ecology, soundscape ecology, computational methods in ecology, and conservation policy."
 ---
 My research examines human impacts on biodiversity, the effectiveness of conservation measures, and approaches to monitoring biodiversity. I combine large-scale spatial data, quasi-experimental and statistical methods, and acoustic and computational tools. My work has informed policy assessments by the European Environment Agency (EEA), the European Commission, the Food and Agriculture Organization of the United Nations (FAO), and the United Nations Environment Programme, including the EEA’s *State of Nature in the EU* report, the European Commission’s Fitness Check of the Birds and Habitats Directives, and FAO’s *Mainstreaming Biodiversity in Forestry*.
 
