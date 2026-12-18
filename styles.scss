@@ -24,6 +24,8 @@ body { font-size: 1.05rem; line-height: 1.65; }
 .navbar-brand .navbar-title { font-family: $font-family-serif; font-weight: 600; }
 
 h1.title, .quarto-title h1 { font-size: 2.2rem; }
+/* Page descriptions are metadata; the page introduction supplies the visible summary. */
+#title-block-header .description { display: none; }
 h2 { margin-top: 2.2rem; padding-bottom: .3rem; border-bottom: 1px solid #e6e2d8; }
 
 /* ---------- Home hero ---------- */
