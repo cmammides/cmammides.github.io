@@ -170,6 +170,7 @@ h2.head-row .head-link { margin-left: auto; order: 99; }
 .pub-filter::-webkit-scrollbar { display: none; }
 .pf { font: inherit; font-size: .95rem; font-weight: 500; color: #6b7a74; background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: .45rem 0 .55rem; margin-bottom: -1px; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
 .pf:hover { color: $forest; }
+.pf:focus-visible { outline: 3px solid rgba(31, 95, 74, .35); outline-offset: 3px; }
 .pf.active { color: $forest; font-weight: 600; border-bottom-color: $forest; }
 @media (max-width: 600px) { .pub-filter { gap: 1.1rem; margin-right: -1rem; padding-right: 1rem; } .pf { font-size: .9rem; } }
 .pf .pf-n { margin-left: .4rem; font-size: .8rem; opacity: .7; }

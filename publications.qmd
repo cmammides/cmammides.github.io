@@ -1,5 +1,6 @@
 ---
 title: "Publications"
+description: "Peer-reviewed publications by Christos Mammides on protected areas, human pressures on biodiversity, acoustic monitoring, and conservation policy."
 ---
 
 <!-- Summary line: update the numbers occasionally from Google Scholar. -->
@@ -10,22 +11,29 @@ title: "Publications"
 
 ```{=html}
 <div class="pub-filter" role="toolbar" aria-label="Filter publications by topic">
-<button class="pf active" data-topic="all">All</button>
-<button class="pf" data-topic="pa">Protected areas</button>
-<button class="pf" data-topic="lu">Landscape ecology</button>
-<button class="pf" data-topic="pam">Soundscape ecology</button>
-<button class="pf" data-topic="cm">Computational methods</button>
-<button class="pf" data-topic="soc">Policy and society</button>
+<button type="button" class="pf active" data-topic="all" aria-pressed="true">All</button>
+<button type="button" class="pf" data-topic="pa" aria-pressed="false">Protected areas</button>
+<button type="button" class="pf" data-topic="lu" aria-pressed="false">Landscape ecology</button>
+<button type="button" class="pf" data-topic="pam" aria-pressed="false">Soundscape ecology</button>
+<button type="button" class="pf" data-topic="cm" aria-pressed="false">Computational methods</button>
+<button type="button" class="pf" data-topic="soc" aria-pressed="false">Policy and society</button>
 </div>
+<p id="pub-filter-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   var pubs=[].slice.call(document.querySelectorAll('.pub'));
   var btns=[].slice.call(document.querySelectorAll('.pf'));
+  var status=document.getElementById('pub-filter-status');
   function has(p,t){return (' '+p.dataset.topics+' ').indexOf(' '+t+' ')>-1;}
   btns.forEach(function(b){
     var t=b.dataset.topic;
     b.addEventListener('click',function(){
-      btns.forEach(function(x){x.classList.remove('active');});b.classList.add('active');
+      btns.forEach(function(x){
+        x.classList.remove('active');
+        x.setAttribute('aria-pressed','false');
+      });
+      b.classList.add('active');
+      b.setAttribute('aria-pressed','true');
       document.body.classList.toggle('pub-filtered',t!=='all');
       pubs.forEach(function(p){p.style.display=(t==='all'||has(p,t))?'':'none';});
       document.querySelectorAll('section.level2').forEach(function(sec){
@@ -34,6 +42,8 @@ document.addEventListener('DOMContentLoaded',function(){
         sec.style.display=ps.some(function(p){return p.style.display!=='none';})?'':'none';
         var h=sec.querySelector('h2'); if(h) h.style.display=(t==='all')?'':'none';
       });
+      var count=pubs.filter(function(p){return p.style.display!=='none';}).length;
+      if(status) status.textContent='Showing '+count+' publication'+(count===1?'':'s')+'.';
     });
   });
 });

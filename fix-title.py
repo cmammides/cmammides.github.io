@@ -1,18 +1,22 @@
 import glob, os, re
-DESC = {
-    "research.html": "Research by Christos Mammides on protected areas and landscape ecology, soundscape ecology, computational methods in ecology, and conservation policy.",
-    "publications.html": "Peer-reviewed publications by Christos Mammides on protected areas, human pressures on biodiversity, acoustic monitoring, and conservation policy.",
-    "media-policy.html": "Media coverage and policy citations of research by Christos Mammides and collaborators.",
-    "grants.html": "Research grants and awards received by Christos Mammides.",
-    "cv.html": "Curriculum vitae of Christos Mammides: positions, education, academic service, invited talks, and teaching.",
-}
+
+SITE = "https://cmammides.github.io"
+
 for p in glob.glob("_site/*.html"):
     s = open(p, encoding="utf-8").read()
-    if p.endswith("/index.html"):
+    name = os.path.basename(p)
+    if name == "index.html":
         s = re.sub(r"<title>.*?</title>", "<title>Christos Mammides | Conservation Scientist</title>", s, count=1, flags=re.S)
+        canonical = SITE + "/"
     else:
         s = s.replace(" – Christos Mammides", " | Christos Mammides")
-    d = DESC.get(os.path.basename(p))
-    if d and 'name="description"' not in s:
-        s = s.replace("</title>", '</title>\n<meta name="description" content="%s">' % d, 1)
+        canonical = SITE + "/" + name
+    if 'rel="canonical"' not in s:
+        s = s.replace("</title>", '</title>\n<link rel="canonical" href="%s">' % canonical, 1)
     open(p, "w", encoding="utf-8").write(s)
+
+sitemap = "_site/sitemap.xml"
+if os.path.exists(sitemap):
+    s = open(sitemap, encoding="utf-8").read()
+    s = s.replace("<loc>%s/index.html</loc>" % SITE, "<loc>%s/</loc>" % SITE)
+    open(sitemap, "w", encoding="utf-8").write(s)

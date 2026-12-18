@@ -1,5 +1,6 @@
 ---
 title: "Curriculum vitae"
+description: "Curriculum vitae of Christos Mammides: positions, education, academic service, invited talks, and teaching."
 ---
 
 <!-- Optional: put a PDF of your CV in the files/ folder and uncomment the next line.

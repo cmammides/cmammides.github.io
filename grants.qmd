@@ -1,5 +1,6 @@
 ---
 title: "Grants and awards"
+description: "Research grants and awards received by Christos Mammides."
 ---
 
 <!-- To add a grant: copy one block (from ::: {.cv-item} to the closing :::) and edit it. -->

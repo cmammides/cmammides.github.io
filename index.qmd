@@ -18,7 +18,7 @@ body-classes: home
 <div class="hero">
 <img class="portrait" src="images/portrait.jpg" alt="Portrait of Christos Mammides">
 <div class="hero-text">
-<p class="name">Christos Mammides</p>
+<h1 class="name">Christos Mammides</h1>
 <p class="role">Professor, Xishuangbanna Tropical Botanical Garden, Chinese Academy of Sciences</p>
 <p class="tagline">I am a conservation scientist using quantitative and spatial methods to study human impacts on biodiversity and inform evidence-based conservation. My research integrates spatial ecology, causal inference, and acoustic monitoring to assess anthropogenic pressures and the effectiveness of conservation measures.</p>
 <div class="profiles">
