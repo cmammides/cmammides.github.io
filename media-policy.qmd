@@ -54,7 +54,7 @@ subtitle: "Media coverage and policy citations of our research"
 ## Policy impact
 
 ::: {.cv-flat .mp-item}
-**Grantham Research Institute on Climate Change and the Environment, London School of Economics**, *China’s Role in Implementing the Kunming-Montreal Global Biodiversity Framework*<br><span class="cv-cites">Cites: Media coverage of biodiversity falls short compared to climate change and popular culture (Mammides & Campos-Arceiz 2025)</span>
+**Grantham Research Institute on Climate Change and the Environment, London School of Economics**, [*China’s Role in Implementing the Kunming-Montreal Global Biodiversity Framework*<i class="bi bi-box-arrow-up-right"></i>](https://www.lse.ac.uk/granthaminstitute/publication/chinas-role-in-implementing-the-kunming-montreal-global-biodiversity-framework/){.mp-link}<br><span class="cv-cites">Cites: Media coverage of biodiversity falls short compared to climate change and popular culture (Mammides & Campos-Arceiz 2025)</span>
 :::
 ::: {.cv-flat .mp-item}
 **Convention on Biological Diversity (2025)**, [*Conserving, Restoring and Sustainably Managing Forests for the Kunming–Montreal Global Biodiversity Framework*<i class="bi bi-box-arrow-up-right"></i>](https://www.cbd.int/doc/c/28ad/e3ff/05ef29026a0e72e1497cc9a9/sbstta-27-inf-10-en.pdf){.mp-link}<br><span class="cv-cites">Cites: The role of protected areas in mitigating human impact in the world’s last wilderness areas (Anderson & Mammides 2020b)</span>
@@ -63,26 +63,26 @@ subtitle: "Media coverage and policy citations of our research"
 **Secretariat of the Convention on Biological Diversity (2024)**, [*The Forest Factor: The Role of Protection, Restoration and Sustainable Management of Forests for the Implementation of the Kunming–Montreal Global Biodiversity Framework*<i class="bi bi-box-arrow-up-right"></i>](https://www.cbd.int/forest/doc/forest-factor-en.pdf){.mp-link}<br><span class="cv-cites">Cites: The role of protected areas in mitigating human impact in the world’s last wilderness areas (Anderson & Mammides 2020b)</span>
 :::
 ::: {.cv-flat .mp-item}
-**Government of Québec**, *Category VI Protected Area Case Study*<br><span class="cv-cites">Cites: Strictly protected areas are not necessarily more effective than areas in which multiple human uses are permitted (Elleason et al. 2021)</span>
+**Government of Québec**, [*Category VI Protected Area Case Study*<i class="bi bi-box-arrow-up-right"></i>](https://www.environnement.gouv.qc.ca/biodiversite/utilisation-durable/etude-cas-aires-protegees-categorie-vi-analyse-recommandations.pdf){.mp-link}<br><span class="cv-cites">Cites: Strictly protected areas are not necessarily more effective than areas in which multiple human uses are permitted (Elleason et al. 2021)</span>
 :::
 ::: {.cv-flat .mp-item}
-**European Commission**, *Mapping and Analysis of CAP Strategic Plans*<br><span class="cv-cites">Cites: Changes in land-cover within high nature value farmlands inside and outside Natura 2000 sites in Europe (Anderson & Mammides 2020a)</span>
+**European Commission**, [*Mapping and Analysis of CAP Strategic Plans*<i class="bi bi-box-arrow-up-right"></i>](https://agriculture.ec.europa.eu/common-agricultural-policy/cap-overview/pmef/regulation-and-simplification/mapping-and-analysis-cap-strategic-plans_en){.mp-link}<br><span class="cv-cites">Cites: Changes in land-cover within high nature value farmlands inside and outside Natura 2000 sites in Europe (Anderson & Mammides 2020a)</span>
 :::
 ::: {.cv-flat .mp-item}
-**Food and Agriculture Organization of the United Nations**, *Mainstreaming Biodiversity in Forestry*<br><span class="cv-cites">Cites: The role of protected areas in mitigating human impact in the world’s last wilderness areas (Anderson & Mammides 2020b)</span>
+**Food and Agriculture Organization of the United Nations**, [*Mainstreaming Biodiversity in Forestry*<i class="bi bi-box-arrow-up-right"></i>](https://www.fao.org/documents/card/en/c/cc2229en){.mp-link}<br><span class="cv-cites">Cites: The role of protected areas in mitigating human impact in the world’s last wilderness areas (Anderson & Mammides 2020b)</span>
 :::
 ::: {.cv-flat .mp-item}
-**European Environment Agency**, *State of Nature in the EU: Results from Reporting under the Nature Directives 2013–2018*<br><span class="cv-cites">Cites: Changes in land-cover within high nature value farmlands inside and outside Natura 2000 sites in Europe (Anderson & Mammides 2020a)</span>
+**European Environment Agency**, [*State of Nature in the EU: Results from Reporting under the Nature Directives 2013–2018*<i class="bi bi-box-arrow-up-right"></i>](https://www.eea.europa.eu/en/analysis/publications/state-of-nature-in-the-eu-2020){.mp-link}<br><span class="cv-cites">Cites: Changes in land-cover within high nature value farmlands inside and outside Natura 2000 sites in Europe (Anderson & Mammides 2020a)</span>
 :::
 ::: {.cv-flat .mp-item}
-**European Commission**, *Potential Impacts of Bioenergy Developments on Habitats and Species Protected under the Birds and Habitats Directives*<br><span class="cv-cites">Cites: The effects of road networks and habitat heterogeneity on the species richness of birds in Natura 2000 sites in Cyprus (Mammides et al. 2015)</span>
+**European Commission**, [*Potential Impacts of Bioenergy Developments on Habitats and Species Protected under the Birds and Habitats Directives*<i class="bi bi-box-arrow-up-right"></i>](https://op.europa.eu/en/publication-detail/-/publication/53b80f77-02cb-11eb-8919-01aa75ed71a1){.mp-link}<br><span class="cv-cites">Cites: The effects of road networks and habitat heterogeneity on the species richness of birds in Natura 2000 sites in Cyprus (Mammides et al. 2015)</span>
 :::
 ::: {.cv-flat .mp-item}
 **UNEP/GEF Project (2019)**, [*Technical Information Report on Mercury Monitoring in Biota*<i class="bi bi-box-arrow-up-right"></i>](https://briwildlife.org/wp-content/uploads/2021/06/Global_Mercury_Monitoring_in_Biota_Technical_Report.pdf){.mp-link}<br><span class="cv-cites">Cites: Mercury flow through an Asian rice-based food web (Abeysinghe et al. 2017)</span>
 :::
 ::: {.cv-flat .mp-item}
-**United Nations Environment Programme**, *Technical Background Report to the Global Mercury Assessment 2018*<br><span class="cv-cites">Cites: Mercury flow through an Asian rice-based food web (Abeysinghe et al. 2017)</span>
+**United Nations Environment Programme**, [*Technical Background Report to the Global Mercury Assessment 2018*<i class="bi bi-box-arrow-up-right"></i>](https://www.unep.org/globalmercurypartnership/resources/report/technical-background-report-global-mercury-assessment-2018){.mp-link}<br><span class="cv-cites">Cites: Mercury flow through an Asian rice-based food web (Abeysinghe et al. 2017)</span>
 :::
 ::: {.cv-flat .mp-item}
-**European Commission**, *Evaluation Study to Support the Fitness Check of the Birds and Habitats Directives*<br><span class="cv-cites">Cites: The effects of road networks and habitat heterogeneity on the species richness of birds in Natura 2000 sites in Cyprus (Mammides et al. 2015)</span>
+**European Commission**, [*Evaluation Study to Support the Fitness Check of the Birds and Habitats Directives*<i class="bi bi-box-arrow-up-right"></i>](https://op.europa.eu/en/publication-detail/-/publication/f020d8df-07cb-11e8-b8f5-01aa75ed71a1/language-en){.mp-link}<br><span class="cv-cites">Cites: The effects of road networks and habitat heterogeneity on the species richness of birds in Natura 2000 sites in Cyprus (Mammides et al. 2015)</span>
 :::
