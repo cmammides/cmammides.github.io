@@ -250,7 +250,7 @@ def build_printable():
 @page :first {{
   @bottom-left {{
     content: "Christos Mammides  |  Curriculum vitae  |  Last updated: {updated_label}";
-    font: 8pt Arial, sans-serif;
+    font: 8pt "Liberation Serif", Georgia, "Times New Roman", serif;
     color: #666;
   }}
 }}
