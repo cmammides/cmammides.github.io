@@ -1,0 +1,87 @@
+/* Standalone A4 layout for the downloadable CV. */
+@page {
+  size: A4;
+  margin: 16mm 18mm 17mm;
+
+  @bottom-left {
+    content: "Christos Mammides | Curriculum vitae";
+    font: 8pt Arial, sans-serif;
+    color: #62716b;
+  }
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 8pt Arial, sans-serif;
+    color: #62716b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font: 10.5pt/1.4 Arial, "Helvetica Neue", sans-serif;
+  color: #22302b;
+}
+
+.pdf-heading {
+  border-bottom: 1pt solid #1f5f4a;
+  padding-bottom: 9pt;
+  margin-bottom: 12pt;
+  break-inside: avoid;
+}
+
+.pdf-heading h1 {
+  font: bold 25pt/1.15 Georgia, "Times New Roman", serif;
+  color: #143f31;
+  margin: 0 0 3pt;
+}
+
+.pdf-heading p { margin: 0; }
+.pdf-subtitle { font-size: 13pt; font-weight: 600; }
+.pdf-heading .pdf-website { font-size: 9.5pt; margin-top: 4pt; }
+
+/* The standalone heading replaces Quarto's title and download button. */
+main > header, #title-block-header, .cv-download, .anchorjs-link {
+  display: none;
+}
+
+h2 {
+  font: bold 15pt/1.2 Georgia, "Times New Roman", serif;
+  color: #143f31;
+  border-bottom: .6pt solid #d2dbd5;
+  padding-bottom: 3pt;
+  margin: 14pt 0 6pt;
+  break-after: avoid;
+}
+
+h3 {
+  font-size: 10.5pt;
+  color: #1f5f4a;
+  margin: 9pt 0 4pt;
+  break-after: avoid;
+}
+
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+
+.cv-item {
+  display: grid;
+  grid-template-columns: 90pt 1fr;
+  column-gap: 10pt;
+  padding: 2.5pt 0;
+  break-inside: avoid;
+}
+
+.cv-item > p { display: contents; }
+.cv-item .when { color: #62716b; font-size: 9.5pt; }
+
+.cv-flat { padding: 2pt 0; break-inside: avoid; }
+.cv-flat > p { margin: 0; }
+
+ul { margin: 0 0 7pt; padding-left: 15pt; }
+li { margin-bottom: 3pt; break-inside: avoid; }
+a { color: #1f5f4a; text-decoration: underline; overflow-wrap: anywhere; }

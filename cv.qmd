@@ -3,9 +3,13 @@ title: "Curriculum vitae"
 ---
 My career spans research, teaching, and academic service across the US, Europe, and China, with contributions to biodiversity conservation, international research collaborations, and environmental policy.
 
-<!-- Optional: put a PDF of your CV in the files/ folder and uncomment the next line.
-[Download full CV (PDF)](files/Mammides_CV.pdf){.btn .btn-outline-primary}
--->
+```{=html}
+<div class="cv-download">
+  <a class="btn btn-outline-primary" href="Christos_Mammides_CV.pdf" download>
+    <i class="bi bi-download" aria-hidden="true"></i> Download CV (PDF)
+  </a>
+</div>
+```
 
 ## Positions
 
