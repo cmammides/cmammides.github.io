@@ -1,7 +1,6 @@
 ---
 title: "Media and policy"
-subtitle: "Media coverage and policy citations of our research"
-description: "Media coverage and policy citations of research by Christos Mammides and collaborators."
+subtitle: "Media coverage and policy citations"
 ---
 
 ## Media coverage
