@@ -7,6 +7,8 @@ import tempfile
 from html import escape, unescape
 from pathlib import Path
 
+from research_metrics import achievement_sentences, plain_text
+
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "_site"
 OUTPUT = SITE / "Christos_Mammides_CV.pdf"
@@ -46,10 +48,6 @@ def inner_by_class(content, tag, class_name):
     if match is None:
         raise RuntimeError(f"Could not find {tag}.{class_name}")
     return match.group(1)
-
-
-def plain_text(markup):
-    return " ".join(unescape(re.sub(r"<[^>]+>", "", markup)).split())
 
 
 def terminal_period(markup):
@@ -201,25 +199,7 @@ def academic_sections(cv, grants, policy, selected):
 
 def research_profile(cv, publications, grants, count):
     """Write the approved CV profile using the current publication and funding figures."""
-    paragraphs = re.findall(r'<p\b[^>]*>(.*?)</p>', publications, re.DOTALL)
-    summary = next((plain_text(p) for p in paragraphs if "citations" in p and "h-index" in p), "")
-    metrics = []
-    citations = re.search(r'\b(over |more than )?([\d,]+)\s+citations', summary)
-    if citations:
-        metrics.append(f"{citations.group(1) or ''}{citations.group(2)} citations")
-    h_index = re.search(r'\bh-index of (\d+)', summary)
-    if h_index:
-        metrics.append(f"an h-index of {h_index.group(1)}")
-    publication_sentence = f"He has published {count} papers"
-    if metrics:
-        publication_sentence += ", with " + " and ".join(metrics)
-
-    total = re.search(r'<p>Total funding\s*≈\s*(.*?)\.</p>', grants)
-    funded_amount = f"approximately {plain_text(total.group(1))} in " if total else ""
-    funding_sentence = (
-        f"His research has received {funded_amount}funding, including grants from the National "
-        "Natural Science Foundation of China and the EU’s Horizon Europe programme."
-    )
+    achievements = achievement_sentences(publications, grants, count)
 
     editorial_section = re.search(r'<section\b[^>]*\bid="associate-editor"[^>]*>.*?</section>', cv, re.DOTALL)
     dates = re.findall(r'<span class="when">(.*?)</span>', editorial_section.group(), re.DOTALL) if editorial_section else []
@@ -235,8 +215,7 @@ def research_profile(cv, publications, grants, count):
         "Christos Mammides is a conservation scientist whose research examines human impacts on "
         "biodiversity and the effectiveness of conservation measures, integrating spatial ecology, "
         "causal inference, and acoustic monitoring. "
-        + publication_sentence + ". "
-        + funding_sentence + " "
+        + achievements + " "
         + f"He serves as {editorships}an expert evaluator and rapporteur for Horizon Europe grant "
         "proposals, including MSCA Postdoctoral Fellowships, Twinning, and Cluster 6."
     )
