@@ -1,6 +1,5 @@
 ---
-title: "Media and policy"
-subtitle: "Media coverage and policy citations"
+title: "Media coverage and policy impact"
 ---
 
 ## Media coverage
