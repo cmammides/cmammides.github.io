@@ -11,16 +11,44 @@ SITE = ROOT / "_site"
 OUTPUT = SITE / "Christos_Mammides_CV.pdf"
 
 
-def main():
-    # Use Quarto's rendered CV so that there is only one source of content.
-    rendered = (SITE / "cv.html").read_text(encoding="utf-8")
+def rendered_main(filename):
+    """Return the main content from a page rendered by Quarto."""
+    rendered = (SITE / filename).read_text(encoding="utf-8")
     match = re.search(
-        r'<main\b[^>]*\bid=["\']quarto-document-content["\'][^>]*>.*?</main>',
+        r'<main\b[^>]*\bid=["\']quarto-document-content["\'][^>]*>(.*?)</main>',
         rendered,
         re.DOTALL | re.IGNORECASE,
     )
     if match is None:
-        raise RuntimeError("Could not find the CV content in the rendered cv.html")
+        raise RuntimeError(f"Could not find the main content in {filename}")
+    return match.group(1)
+
+
+def publication_sections():
+    """Keep the year sections and entries, excluding the web filters and summary."""
+    rendered = rendered_main("publications.html")
+    entry_pattern = r'<div\b[^>]*\bclass="pub"[^>]*>'
+    sections = re.findall(
+        r'<section\b[^>]*\bclass="level2"[^>]*>.*?</section>',
+        rendered,
+        re.DOTALL,
+    )
+    sections = [section for section in sections if re.search(entry_pattern, section)]
+    content = "\n".join(sections)
+    included = len(re.findall(entry_pattern, content))
+    total = len(re.findall(entry_pattern, rendered))
+    if included == 0 or included != total:
+        raise RuntimeError(f"Could not export all publication entries ({included}/{total})")
+
+    # Year headings are subheadings of the Publications section in the PDF.
+    content = re.sub(r'(</?)h2(?=[\s>])', r'\1h3', content)
+    return content, included
+
+
+def main():
+    # Export both pages from their rendered HTML to avoid maintaining duplicate content.
+    cv_content = rendered_main("cv.html")
+    publications, publication_count = publication_sections()
 
     print_css = (ROOT / "cv-print.css").read_text(encoding="utf-8")
     printable = f"""<!doctype html>
@@ -39,7 +67,13 @@ def main():
     <p class="pdf-subtitle">Curriculum vitae</p>
     <p class="pdf-website"><a href="https://cmammides.github.io/">cmammides.github.io</a></p>
   </header>
-  {match.group()}
+  <main>
+    {cv_content}
+    <section class="pdf-publications" aria-labelledby="pdf-publications-heading">
+      <h2 id="pdf-publications-heading">Publications</h2>
+      {publications}
+    </section>
+  </main>
 </body>
 </html>
 """
@@ -71,7 +105,7 @@ def main():
             raise RuntimeError("Chrome did not produce a valid PDF")
         shutil.copyfile(pdf_file, OUTPUT)
 
-    print(f"Generated {OUTPUT.name} ({OUTPUT.stat().st_size:,} bytes)")
+    print(f"Generated {OUTPUT.name} with {publication_count} publications ({OUTPUT.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":
