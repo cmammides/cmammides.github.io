@@ -20,7 +20,7 @@ for p in glob.glob("_site/*.html"):
             if count:
                 achievements = achievement_sentences(publications, grants, count, first_person=True)
                 s = re.sub(
-                    r'(<p class="hero-achievements">).*?(</p>)',
+                    r'(<span class="hero-achievements">).*?(</span>)',
                     lambda match: match.group(1) + escape(achievements) + match.group(2),
                     s,
                     count=1,
